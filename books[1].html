@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Department Books - PGP Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { text-align: center; }
+    #searchBox {
+      width: 100%; padding: 10px; margin: 10px 0;
+      font-size: 16px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .book-item {
+      padding: 5px;
+      color: blue;
+      font-size: 16px;
+      margin: 4px 0;
+    }
+    a.back {
+      display: block;
+      margin: 15px 0;
+      padding: 10px;
+      text-align: center;
+      background: #2ecc71;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .credit {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #2ecc71;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>PGP COLLEGE OF ARTS AND SCIENCE NAMAKKAL</h1>
+  <h2>MELVIL DEWEY Main Library</h2>
+  <a href="index.html" class="back">⬅ Back to Departments</a>
+  <input type="text" id="searchBox" placeholder="Search Books...">
+  <div id="bookList"></div>
+
+  <div class="credit">✔ Created by<br>B.Sc CS Batch 2023–2026<br>𝕾𝖊𝖑𝖛𝖆 𝕾𝖘𝖒</div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const department = urlParams.get('dept');
+
+    const data = JSON.parse(localStorage.getItem('libraryData')) || {};
+    const books = data[department] || [];
+
+    const bookListDiv = document.getElementById('bookList');
+    const searchBox = document.getElementById('searchBox');
+
+    function renderBooks(filter="") {
+      bookListDiv.innerHTML = `<h3>${department} Books:</h3>`;
+      books
+        .filter(bookObj => {
+          const title = Object.values(bookObj)[0];
+          return title && title.toLowerCase().includes(filter.toLowerCase());
+        })
+        .forEach(bookObj => {
+          const div = document.createElement('div');
+          div.className = 'book-item';
+          div.textContent = Object.values(bookObj)[0];
+          bookListDiv.appendChild(div);
+        });
+    }
+
+    searchBox.addEventListener('input', () => {
+      renderBooks(searchBox.value);
+    });
+
+    renderBooks();
+  </script>
+</body>
+</html>
